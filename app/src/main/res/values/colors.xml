@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Brand Colors -->
+    <color name="primary">#4F46E5</color>       <!-- Modern Indigo-600 -->
+    <color name="primary_dark">#3730A3</color>  <!-- Indigo-800 -->
+    <color name="primary_light">#EEF2F6</color> <!-- Soft Indigo Accent/Avatar BG -->
+    <color name="accent">#818CF8</color>        <!-- Indigo-400 -->
+
+    <!-- Theme Colors -->
+    <color name="background">#F8FAFC</color>    <!-- Slate-50 off-white -->
+    <color name="surface">#FFFFFF</color>       <!-- Pure White -->
+    <color name="border">#E2E8F0</color>        <!-- Slate-200 subtle divider/border -->
+    <color name="border_light">#F1F5F9</color>  <!-- Slate-100 very soft divider -->
+
+    <!-- Typography -->
+    <color name="text_primary">#0F172A</color>  <!-- Slate-900 high contrast text -->
+    <color name="text_secondary">#64748B</color><!-- Slate-500 medium contrast text -->
+    <color name="text_hint">#94A3B8</color>     <!-- Slate-400 low contrast text -->
+
+    <!-- UI Component Indicators -->
+    <color name="unread_dot">#4F46E5</color>     <!-- Indigo unread indicator -->
+    <color name="gray_dot">#CBD5E1</color>       <!-- Slate-300 read status/neutral icon -->
+    
+    <!-- System Standard Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="ripple_color">#1F4F46E5</color> <!-- Transparent Indigo ripple -->
+</resources>
