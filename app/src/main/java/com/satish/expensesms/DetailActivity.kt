@@ -6,7 +6,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.satish.expensesms.databinding.ActivityDetailBinding
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -17,9 +20,30 @@ class DetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            
+            binding.topBarDetail.setPadding(
+                binding.topBarDetail.paddingLeft,
+                systemBars.top,
+                binding.topBarDetail.paddingRight,
+                binding.topBarDetail.paddingBottom
+            )
+            
+            binding.scrollView.setPadding(
+                binding.scrollView.paddingLeft,
+                binding.scrollView.paddingTop,
+                binding.scrollView.paddingRight,
+                systemBars.bottom
+            )
+            
+            insets
+        }
 
         // Extract message parameters from extras
         val sender = intent.getStringExtra(EXTRA_SENDER) ?: "Unknown Sender"

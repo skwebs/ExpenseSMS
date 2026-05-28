@@ -13,9 +13,12 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.satish.expensesms.databinding.ActivityMainBinding
 
@@ -39,9 +42,40 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            
+            binding.topBar.setPadding(
+                binding.topBar.paddingLeft,
+                systemBars.top,
+                binding.topBar.paddingRight,
+                binding.topBar.paddingBottom
+            )
+            
+            val density = resources.displayMetrics.density
+            val existingTopPadding = (12 * density).toInt()
+            val existingBottomPadding = (24 * density).toInt()
+            binding.rvMessages.setPadding(
+                binding.rvMessages.paddingLeft,
+                existingTopPadding,
+                binding.rvMessages.paddingRight,
+                systemBars.bottom + existingBottomPadding
+            )
+            
+            binding.layoutPermissionRequired.setPadding(
+                binding.layoutPermissionRequired.paddingLeft,
+                systemBars.top,
+                binding.layoutPermissionRequired.paddingRight,
+                systemBars.bottom
+            )
+            
+            insets
+        }
 
         setupRecyclerView()
         setupListeners()
